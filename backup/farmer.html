@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="public/bagd-lang-theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1b13" />
+  <title>BAGD — Farmer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Google Translate -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,am,om,ti',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false,
+        multilanguagePage: true
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <style>
+    /* ========= Default (Dark Mode) ========= */
+    :root {
+      /* Core colors - refined palette */
+      --bg: #0a1a12;
+      --bg-gradient: linear-gradient(135deg, #0b1b13 0%, #0f251a 100%);
+      --fg: #ffffff;
+      --surface: rgba(22, 41, 31, 0.8);
+      --surface-hover: rgba(32, 56, 40, 0.95);
+      --border: rgba(54, 211, 153, 0.15);
+      --border-hover: rgba(54, 211, 153, 0.3);
+
+      /* Brand colors */
+      --primary: #36d399;
+      --primary-dark: #2bb87f;
+      --primary-glow: rgba(54, 211, 153, 0.3);
+      --primary-light: rgba(54, 211, 153, 0.1);
+      --btn-text: #ffffff;
+
+      /* Interactive elements */
+      --input-bg: rgba(30, 51, 39, 0.8);
+      --input-text: #ffffff;
+      --placeholder: rgba(255, 255, 255, 0.5);
+
+      /* Accent colors */
+      --accent-blue: #5dd6ff;
+      --accent-purple: #b794f4;
+      --accent-yellow: #ffd966;
+      --accent-coral: #ff8a7a;
+
+      /* Status colors */
+      --success: #36d399;
+      --warning: #ffb347;
+      --error: #ff6b6b;
+
+      /* Shadows */
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.3);
+      --shadow-glow: 0 0 20px var(--primary-glow);
+
+      /* Typography */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+
+      /* Animations */
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    /* ========= Light Mode ========= */
+    [data-theme="light"] {
+      --bg: #f8faf8;
+      --bg-gradient: linear-gradient(135deg, #f5f9f5 0%, #f0f7f0 100%);
+      --fg: #1a2e1f;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-hover: #ffffff;
+      --border: rgba(54, 211, 153, 0.2);
+      --border-hover: rgba(54, 211, 153, 0.4);
+
+      --primary: #2a9d8f;
+      --primary-dark: #21867a;
+      --primary-glow: rgba(42, 157, 143, 0.2);
+      --primary-light: rgba(42, 157, 143, 0.1);
+      --btn-text: #ffffff;
+
+      --input-bg: #ffffff;
+      --input-text: #1a2e1f;
+      --placeholder: rgba(26, 46, 31, 0.5);
+
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ========= Base Styles ========= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, 
+                  color 0.3s ease, 
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease,
+                  transform 0.3s ease;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-gradient);
+      color: var(--fg);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      top: 0px !important;
+    }
+
+    /* ========= Typography ========= */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-md);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      background: linear-gradient(135deg, var(--fg) 0%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.2rem);
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    /* ========= Layout ========= */
+    .container {
+      width: min(1400px, 92%);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    /* ========= Enhanced Header & Navbar ========= */
+    .site-header {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-sm) 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+      width: min(1400px, 92%);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      position: relative;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-light), transparent);
+      transition: var(--transition-base);
+    }
+
+    .brand:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .brand-mark {
+      font-size: 2rem;
+      filter: drop-shadow(0 0 10px var(--primary-glow));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* ========= Enhanced Navigation ========= */
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: var(--space-xs);
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-link {
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--fg);
+      text-decoration: none;
+      transition: var(--transition-base);
+      position: relative;
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      opacity: 1;
+      box-shadow: 0 4px 15px var(--primary-glow);
+    }
+
+    /* ========= Icon Button ========= */
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-base);
+      font-size: 1.1rem;
+      padding: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: rotate(15deg) scale(1.1);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* ========= Google Translate Styling ========= */
+    #google_translate_element {
+      margin: 0 var(--space-xs);
+    }
+
+    .goog-te-gadget {
+      font-family: var(--font-sans) !important;
+      color: var(--fg) !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    .goog-te-gadget-simple {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 30px !important;
+      padding: 6px 12px !important;
+      font-size: 0.9rem !important;
+      line-height: 1.5 !important;
+      transition: var(--transition-base) !important;
+      display: flex !important;
+      align-items: center !important;
+      cursor: pointer !important;
+    }
+
+    .goog-te-gadget-simple:hover {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 15px var(--primary-glow) !important;
+      transform: translateY(-2px) !important;
+      background: var(--surface-hover) !important;
+    }
+
+    .goog-te-gadget-simple img {
+      display: none !important;
+    }
+
+    .goog-te-gadget-simple span {
+      color: var(--fg) !important;
+    }
+
+    .goog-te-menu-value {
+      color: var(--fg) !important;
+      text-decoration: none !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+    }
+
+    .goog-te-menu-value span {
+      color: var(--primary) !important;
+      margin-left: 4px !important;
+    }
+
+    .goog-te-menu-value:before {
+      content: '🌐';
+      margin-right: 6px;
+      font-size: 1rem;
+    }
+
+    /* Hide the default Google Translate notifications and toolbar */
+    .goog-te-banner-frame.skiptranslate {
+      display: none !important;
+    }
+
+    .goog-te-gadget-icon {
+      display: none !important;
+    }
+
+    /* Style the dropdown menu */
+    .goog-te-menu-frame {
+      box-shadow: var(--shadow-lg) !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      border: 1px solid var(--border) !important;
+    }
+
+    .goog-te-menu2 {
+      background: var(--surface) !important;
+      border: none !important;
+      border-radius: 12px !important;
+      padding: 8px !important;
+      max-height: 300px !important;
+      overflow-y: auto !important;
+    }
+
+    .goog-te-menu2 table tr td {
+      color: var(--fg) !important;
+      background: transparent !important;
+      padding: 8px 16px !important;
+      border-radius: 6px !important;
+      transition: var(--transition-base) !important;
+      font-family: var(--font-sans) !important;
+      font-size: 0.9rem !important;
+      cursor: pointer !important;
+    }
+
+    .goog-te-menu2 table tr td:hover {
+      background: var(--primary-light) !important;
+      color: var(--primary) !important;
+    }
+
+    .goog-te-menu2 table tr td .text {
+      color: var(--fg) !important;
+    }
+
+    .goog-te-menu2 table tr td:hover .text {
+      color: var(--primary) !important;
+    }
+
+    .goog-te-menu2::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .goog-te-menu2::-webkit-scrollbar-track {
+      background: var(--surface);
+      border-radius: 3px;
+    }
+
+    .goog-te-menu2::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    /* ========= Buttons ========= */
+    .btn {
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition-base);
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      background: var(--primary);
+      color: var(--btn-text);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--primary-glow);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--btn-text);
+    }
+
+    /* ========= Glass Cards ========= */
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-md);
+      transition: var(--transition-base);
+      margin-bottom: var(--space-xl);
+    }
+
+    .glass:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ========= Hero Section ========= */
+    .hero {
+      padding: var(--space-xl) 0;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* ========= Content Grid ========= */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: var(--space-xl);
+      margin: var(--space-2xl) 0;
+    }
+
+    /* ========= Form Elements ========= */
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--fg);
+      margin-bottom: var(--space-md);
+    }
+
+    input, select, textarea {
+      padding: var(--space-md);
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--input-bg);
+      color: var(--input-text);
+      font-size: 0.95rem;
+      transition: var(--transition-base);
+      width: 100%;
+      font-family: var(--font-sans);
+    }
+
+    input:hover, select:hover, textarea:hover {
+      border-color: var(--border-hover);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-glow);
+      outline: none;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1em;
+    }
+
+    /* ========= Cards ========= */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface);
+      transition: var(--transition-bounce);
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      border-color: var(--primary);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: var(--space-lg);
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .price {
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+      font-size: 1.2rem;
+    }
+
+    .muted {
+      opacity: 0.7;
+      font-size: 0.9rem;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* ========= Tables ========= */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th, .table td {
+      padding: var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table th {
+      font-weight: 600;
+      background: var(--input-bg);
+    }
+
+    /* ========= Stats Grid ========= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+      margin: var(--space-xl) 0;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: var(--space-lg);
+      text-align: center;
+      transition: var(--transition-base);
+    }
+
+    .stat:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* ========= Modals ========= */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: var(--space-lg);
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      padding: var(--space-lg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: var(--space-lg);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--fg);
+      opacity: 0.7;
+      padding: var(--space-xs);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ========= Notification ========= */
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      z-index: 1001;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      border-left: 4px solid var(--primary);
+      max-width: 400px;
+    }
+
+    .notification.show {
+      transform: translateX(0);
+    }
+
+    .notification.success {
+      border-left-color: var(--success);
+    }
+
+    .notification.error {
+      border-left-color: var(--error);
+    }
+
+    .notification-icon {
+      font-size: 1.5rem;
+    }
+
+    /* ========= File Input ========= */
+    .file-input {
+      padding: var(--space-sm);
+      background: var(--input-bg);
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .file-input:hover {
+      border-color: var(--primary);
+    }
+
+    /* ========= Loading State ========= */
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+      font-size: 1.2rem;
+      opacity: 0.7;
+    }
+
+    .loading::after {
+      content: '';
+      width: 30px;
+      height: 30px;
+      margin-left: var(--space-sm);
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spinner 1s linear infinite;
+    }
+
+    @keyframes spinner {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========= Skip Link ========= */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary);
+      color: var(--btn-text);
+      padding: var(--space-sm) var(--space-md);
+      z-index: 1000;
+      transition: top 0.3s;
+      border-radius: 0 0 8px 0;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* ========= Custom Scrollbar ========= */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--surface);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 5px;
+      border: 2px solid var(--surface);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ========= Selection ========= */
+    ::selection {
+      background: var(--primary);
+      color: var(--btn-text);
+    }
+
+    /* ========= Responsive Design ========= */
+    @media (max-width: 1024px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      h2::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      
+      #google_translate_element {
+        margin: var(--space-xs) 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .glass {
+        padding: var(--space-lg);
+      }
+      
+      .modal {
+        padding: var(--space-sm);
+      }
+      
+      .modal-card {
+        border-radius: 16px;
+      }
+      
+      .table {
+        font-size: 0.9rem;
+      }
+      
+      .table th, .table td {
+        padding: var(--space-sm);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">⚜</span>
+        <span class="brand-text">BAGD</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="buyer.html" class="nav-link">🛒 Buyer</a>
+        <a href="farmer.html" class="nav-link active">🌾 Farmer</a>
+        <a href="hauler.html" class="nav-link">🚚 Hauler</a>
+        <a href="land_empower.html" class="nav-link">🌱 Land Empowerment</a>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Google Translate Widget -->
+        <div id="google_translate_element"></div>
+        
+        <a href="profile.html" class="nav-link">👤 Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero glass">
+      <h1 style="margin:0 0 8px 0">Farmer dashboard</h1>
+      <p class="muted" style="margin:0">Create listings, view orders, and track earnings.</p>
+    </section>
+
+    <section class="content-grid">
+      <aside class="glass">
+        <h2 style="margin:0 0 var(--space-lg) 0">Create listing</h2>
+        <form id="productForm" enctype="multipart/form-data">
+          <label>
+            <span>Your Name</span>
+            <input type="text" name="name" placeholder="e.g. Alemayu" required />
+          </label>
+          
+          <label>
+            <span>Crop</span>
+            <input type="text" name="crop" placeholder="e.g. Maize" required />
+          </label>
+          
+          <label>
+            <span>Variety</span>
+            <input type="text" name="variety" placeholder="e.g. Yellow" required />
+          </label>
+          
+          <label>
+            <span>Weight (kg)</span>
+            <input type="number" name="weight" placeholder="e.g. 540" required />
+          </label>
+          
+          <label>
+            <span>Price per kg (ETB)</span>
+            <input type="number" name="price" placeholder="e.g. 24" required />
+          </label>
+          
+          <label>
+            <span>Harvest date</span>
+            <input type="date" name="harvest_date" required />
+          </label>
+          
+          <label>
+            <span>Storage location</span>
+            <input type="text" name="storage_location" placeholder="e.g. Oromia" required />
+          </label>
+          
+          <label>
+            <span>Photo</span>
+            <input type="file" name="photo" class="file-input" accept="image/*" />
+          </label>
+          
+          <button type="submit" class="btn btn-primary" id="publishProduct" style="width:100%;">Publish</button>
+        </form>
+        
+        <div style="height:var(--space-md)"></div>
+        
+        <button class="btn btn-secondary" id="openAddProduct" style="width:100%;">Add new product (modal)</button>
+      </aside>
+
+      <section>
+        <div class="cards" id="products-container">
+          <!-- Products will be loaded here dynamically -->
+        </div>
+
+        <div class="glass">
+          <h2 style="margin:0 0 var(--space-lg) 0">Incoming orders</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Buyer</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1024</td>
+                <td>Biruk</td>
+                <td>50 kg</td>
+                <td>ETB 1,200</td>
+                <td><span class="chip" style="background:var(--warning); color:#000;">placed</span></td>
+                <td><button class="btn btn-primary" style="padding:var(--space-xs) var(--space-sm);">Accept</button></td>
+              </tr>
+              <tr>
+                <td>#1025</td>
+                <td>Selam</td>
+                <td>20 kg</td>
+                <td>ETB 480</td>
+                <td><span class="chip" style="background:var(--warning); color:#000;">placed</span></td>
+                <td><button class="btn btn-secondary" style="padding:var(--space-xs) var(--space-sm);">Cancel</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-num">ETB 12,400</div>
+            <div class="stat-label">Total earnings</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">7</div>
+            <div class="stat-label">Active listings</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">4.8★</div>
+            <div class="stat-label">Rating</div>
+          </div>
+        </div>
+
+        <div class="glass">
+          <h2 style="margin:0 0 var(--space-lg) 0">Delivery requests</h2>
+          <p class="muted">Request a pickup from your storage to buyer dropoff.</p>
+          
+          <div style="display:grid; gap:var(--space-md);">
+            <input type="text" id="order_id" placeholder="Order ID">
+            <input type="text" id="pickup_location" placeholder="Pickup location">
+            <input type="text" id="dropoff_location" placeholder="Dropoff location">
+            <button class="btn btn-primary" id="requestPickupBtn">Request hauler pickup</button>
+          </div>
+        </div>
+
+        <div class="glass">
+          <h2 style="margin:0 0 var(--space-lg) 0">Sales history</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2025-06-01</td>
+                <td>Maize</td>
+                <td>80 kg</td>
+                <td>ETB 1,920</td>
+              </tr>
+              <tr>
+                <td>2025-05-30</td>
+                <td>Teff</td>
+                <td>40 kg</td>
+                <td>ETB 2,080</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="glass">
+          <h2 style="margin:0 0 var(--space-lg) 0">Earnings & payouts</h2>
+          
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-xl);">
+            <div>
+              <div class="muted">Current balance</div>
+              <div class="stat-num">ETB 4,820</div>
+            </div>
+            <button class="btn btn-primary" id="openWithdraw">Withdraw</button>
+          </div>
+          
+          <h3 style="margin:0 0 var(--space-md) 0">Payout history</h3>
+          <table class="table" style="margin-bottom:var(--space-xl);">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Method</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2025-05-28</td>
+                <td>Telebirr</td>
+                <td>ETB 2,000</td>
+                <td><span class="chip" style="background:var(--success);">paid</span></td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <h3 style="margin:0 0 var(--space-md) 0">Payout settings</h3>
+          <label>
+            <span>Bank or Mobile Money</span>
+            <input type="text" placeholder="Telebirr / Bank Account" />
+          </label>
+          
+          <button class="btn btn-primary">Save</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal" id="modalAddProduct" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>Add Product</strong>
+        <button class="close-btn" data-close="modalAddProduct">×</button>
+      </div>
+      <div class="modal-body">
+        <label>
+          <span>Crop</span>
+          <input type="text" placeholder="Maize"/>
+        </label>
+        <label>
+          <span>Weight (kg)</span>
+          <input type="number" placeholder="100"/>
+        </label>
+        <label>
+          <span>Price per kg</span>
+          <input type="number" placeholder="24"/>
+        </label>
+        <label>
+          <span>Location</span>
+          <input type="text" placeholder="Oromia"/>
+        </label>
+        <label>
+          <span>Photo</span>
+          <input type="file" class="file-input"/>
+        </label>
+        <button class="btn btn-primary" id="addProductConfirm" style="width:100%;">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalRequestPickup" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>Request Pickup</strong>
+        <button class="close-btn" data-close="modalRequestPickup">×</button>
+      </div>
+      <div class="modal-body">
+        <label>
+          <span>Order ID</span>
+          <input type="text" placeholder="#1024"/>
+        </label>
+        <label>
+          <span>Pickup location</span>
+          <input type="text" placeholder="Oromia storage"/>
+        </label>
+        <label>
+          <span>Dropoff location</span>
+          <input type="text" placeholder="Addis buyer"/>
+        </label>
+        <button class="btn btn-primary" id="requestPickupConfirm" style="width:100%;">Request</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalWithdraw" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>Withdraw</strong>
+        <button class="close-btn" data-close="modalWithdraw">×</button>
+      </div>
+      <div class="modal-body">
+        <label>
+          <span>Amount (ETB)</span>
+          <input type="number" placeholder="1000"/>
+        </label>
+        <label>
+          <span>Method</span>
+          <select>
+            <option>Telebirr</option>
+            <option>Bank</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" id="withdrawConfirm" style="width:100%;">Withdraw</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div class="modal" id="modalEditProduct" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>Edit Product</strong>
+        <button class="close-btn" data-close="modalEditProduct">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="editProductForm">
+          <input type="hidden" id="editProductId" name="id">
+          <label>
+            <span>Crop</span>
+            <input type="text" id="editCrop" name="crop" required>
+          </label>
+          <label>
+            <span>Variety</span>
+            <input type="text" id="editVariety" name="variety" required>
+          </label>
+          <label>
+            <span>Weight (kg)</span>
+            <input type="number" id="editWeight" name="weight" required>
+          </label>
+          <label>
+            <span>Price per kg (ETB)</span>
+            <input type="number" id="editPrice" name="price" required>
+          </label>
+          <label>
+            <span>Harvest date</span>
+            <input type="date" id="editHarvestDate" name="harvest_date" required>
+          </label>
+          <label>
+            <span>Storage location</span>
+            <input type="text" id="editStorageLocation" name="storage_location" required>
+          </label>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Update Product</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="notification" id="notification">
+    <span class="notification-icon" id="notificationIcon">ℹ️</span>
+    <span id="notificationMessage">Notification message</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // ===========================
+      // Theme Toggle
+      // ===========================
+      const themeToggle = document.getElementById('themeToggle');
+      const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+      let currentTheme = localStorage.getItem('bagd_theme') || (prefersDarkScheme.matches ? 'dark' : 'light');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('bagd_theme', theme);
+        if (themeToggle) {
+          themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+      }
+      applyTheme(currentTheme);
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+          currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          applyTheme(currentTheme);
+        });
+      }
+
+      // ===========================
+      // Notification Function
+      // ===========================
+      function showNotification(message, type = 'info') {
+        const notification = document.getElementById('notification');
+        const messageEl = document.getElementById('notificationMessage');
+
+        if(!notification || !messageEl) return;
+
+        messageEl.textContent = message;
+        notification.className = 'notification ' + type;
+        notification.classList.add('show');
+
+        setTimeout(() => {
+          notification.classList.remove('show');
+        }, 3000);
+      }
+
+      // ===========================
+      // Product Form Submission
+      // ===========================
+      const productForm = document.getElementById('productForm');
+      if(productForm){
+        productForm.addEventListener('submit', function(e){
+          e.preventDefault();
+          const formData = new FormData(this);
+          const publishBtn = document.getElementById('publishProduct');
+          const originalText = publishBtn.textContent;
+
+          publishBtn.textContent = 'Publishing...';
+          publishBtn.disabled = true;
+
+          fetch('farmer.php', {
+            method: 'POST',
+            body: formData
+          })
+          .then(res => res.json())
+          .then(data => {
+            if(data.success){
+              showNotification('Product published successfully!', 'success');
+              this.reset();
+              loadFarmerProducts();
+            } else {
+              showNotification('Error: ' + data.message, 'error');
+            }
+          })
+          .catch(err => showNotification('Network error: ' + err.message, 'error'))
+          .finally(() => {
+            publishBtn.textContent = originalText;
+            publishBtn.disabled = false;
+          });
+        });
+      }
+
+      // ===========================
+      // Modals Handling
+      // ===========================
+      document.querySelectorAll('[data-close]').forEach(button => {
+        button.addEventListener('click', function(){
+          const modalId = this.getAttribute('data-close');
+          const modal = document.getElementById(modalId);
+          if(modal) modal.style.display = 'none';
+        });
+      });
+
+      // Open modal buttons
+      const modalButtons = [
+        { btn: 'openAddProduct', modal: 'modalAddProduct' },
+        { btn: 'openRequestPickup', modal: 'modalRequestPickup' },
+        { btn: 'openWithdraw', modal: 'modalWithdraw' }
+      ];
+
+      modalButtons.forEach(({btn, modal}) => {
+        const button = document.getElementById(btn);
+        const modalEl = document.getElementById(modal);
+        if(button && modalEl){
+          button.addEventListener('click', () => modalEl.style.display = 'flex');
+        }
+      });
+
+      // Close modals on clicking outside
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function(e){
+          if(e.target === this) this.style.display = 'none';
+        });
+      });
+
+      // ===========================
+      // Request Pickup
+      // ===========================
+      const pickupBtn = document.getElementById('requestPickupBtn');
+      if(pickupBtn){
+        pickupBtn.addEventListener('click', function(){
+          const order_id = document.getElementById('order_id')?.value;
+          const pickup = document.getElementById('pickup_location')?.value;
+          const dropoff = document.getElementById('dropoff_location')?.value;
+
+          if(!order_id || !pickup || !dropoff){
+            showNotification('Please fill all fields.', 'error');
+            return;
+          }
+
+          fetch('request_pickup.php', {
+            method: 'POST',
+            headers: { 'Content-Type':'application/x-www-form-urlencoded' },
+            body: `order_id=${encodeURIComponent(order_id)}&pickup=${encodeURIComponent(pickup)}&dropoff=${encodeURIComponent(dropoff)}`
+          })
+          .then(res => res.json())
+          .then(data => {
+            showNotification(data.message, data.success ? 'success' : 'error');
+            if(data.success){
+              document.getElementById('order_id').value = '';
+              document.getElementById('pickup_location').value = '';
+              document.getElementById('dropoff_location').value = '';
+            }
+          })
+          .catch(err => showNotification('Network error: ' + err.message, 'error'));
+        });
+      }
+
+      // ===========================
+      // Product Edit & Remove (Delegated)
+      // ===========================
+      document.addEventListener('click', function(e){
+        if(e.target.classList.contains('product-edit')){
+          const productId = e.target.getAttribute('data-id');
+          editProduct(productId);
+        }
+        if(e.target.classList.contains('product-remove')){
+          const productId = e.target.getAttribute('data-id');
+          removeProduct(productId);
+        }
+      });
+
+      // ===========================
+      // Load Farmer Products
+      // ===========================
+      function loadFarmerProducts(){
+        fetch('get_products.php')
+        .then(res => res.json())
+        .then(data => {
+          if(data.success){
+            displayProducts(data.products);
+          } else {
+            console.error('Error loading products:', data.message);
+          }
+        })
+        .catch(err => console.error('Network error:', err));
+      }
+
+      function displayProducts(products){
+        const cardsContainer = document.querySelector('.cards');
+        if(!cardsContainer) return;
+        cardsContainer.innerHTML = '';
+        if(products.length === 0) {
+          cardsContainer.innerHTML = '<div class="glass" style="text-align:center; padding:var(--space-xl);">No products yet. Create your first listing!</div>';
+          return;
+        }
+        products.forEach(product => {
+          cardsContainer.appendChild(createProductCard(product));
+        });
+      }
+
+      function createProductCard(product){
+        const article = document.createElement('article');
+        article.className = 'card';
+        const gradient = getGradientForCrop(product.crop);
+        article.innerHTML = `
+          <div style="height:160px; background: ${gradient};"></div>
+          <div class="card-body">
+            <h3>${product.crop} (${product.variety})</h3>
+            <p class="muted">${product.storage_location} • ${product.weight} kg available</p>
+            <div class="price">ETB ${product.price} / kg</div>
+            <div class="actions">
+              <button class="btn btn-secondary product-edit" data-id="${product.id}">Edit</button>
+              <button class="btn btn-primary product-remove" data-id="${product.id}">Remove</button>
+            </div>
+          </div>`;
+        return article;
+      }
+
+      function getGradientForCrop(crop){
+        const gradients = {
+          'Maize': 'linear-gradient(45deg, #4caf50, #8bc34a)',
+          'Teff': 'linear-gradient(45deg, #795548, #9e9e9e)',
+          'Wheat': 'linear-gradient(45deg, #ffd54f, #fff176)',
+          'Coffee': 'linear-gradient(45deg, #6d4c41, #a1887f)',
+          'Barley': 'linear-gradient(45deg, #d7ccc8, #bcaaa4)',
+          'Sorghum': 'linear-gradient(45deg, #8d6e63, #bdbdbd)',
+          'Chickpea': 'linear-gradient(45deg, #ffb74d, #ffcc80)'
+        };
+        return gradients[crop] || 'linear-gradient(45deg, #36d399, #28a07f)';
+      }
+
+      // ===========================
+      // Edit & Remove Product Functions
+      // ===========================
+      function editProduct(productId){
+        fetch(`get_product.php?id=${productId}`)
+        .then(res => res.json())
+        .then(data => {
+          if(data.success){
+            openEditModal(data.product);
+          } else showNotification('Error loading product: ' + data.message, 'error');
+        })
+        .catch(err => console.error('Network error:', err));
+      }
+
+      function removeProduct(productId){
+        if(confirm('Are you sure you want to remove this product?')){
+          fetch('delete_product.php', {
+            method: 'POST',
+            headers: { 'Content-Type':'application/json' },
+            body: JSON.stringify({ id: productId })
+          })
+          .then(res => res.json())
+          .then(data => {
+            if(data.success){
+              showNotification('Product removed successfully!', 'success');
+              loadFarmerProducts();
+            } else showNotification('Error removing product: ' + data.message, 'error');
+          })
+          .catch(err => console.error('Network error:', err));
+        }
+      }
+
+      function openEditModal(product){
+        document.getElementById('editProductId').value = product.id;
+        document.getElementById('editCrop').value = product.crop;
+        document.getElementById('editVariety').value = product.variety;
+        document.getElementById('editWeight').value = product.weight;
+        document.getElementById('editPrice').value = product.price;
+        document.getElementById('editHarvestDate').value = product.harvest_date;
+        document.getElementById('editStorageLocation').value = product.storage_location;
+        document.getElementById('modalEditProduct').style.display = 'flex';
+      }
+
+      // Load products initially
+      loadFarmerProducts();
+
+      // ===========================
+      // Registration Success Modal
+      // ===========================
+      const urlParams = new URLSearchParams(window.location.search);
+      if(urlParams.get('registered') === 'true'){
+        const modal = document.createElement('div');
+        modal.innerHTML = `
+        <div style="position:fixed; top:0; left:0; width:100%; height:100%; 
+                    background:rgba(0,0,0,0.5); display:flex; align-items:center; 
+                    justify-content:center; z-index:10000;">
+            <div style="background:var(--surface); padding:20px; border-radius:12px; 
+                        text-align:center; max-width:400px; box-shadow:var(--shadow-lg);">
+                <h2 style="color:var(--primary); margin-top:0;">Registration Successful!</h2>
+                <p>Welcome to BAGD Farmer Dashboard. You can now start listing your products.</p>
+                <button style="background:var(--primary); color:white; border:none; padding:10px 20px; 
+                            border-radius:30px; cursor:pointer; margin-top:15px;" 
+                        onclick="this.parentElement.parentElement.remove()">
+                    Get Started
+                </button>
+            </div>
+        </div>`;
+        document.body.appendChild(modal);
+        const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+        window.history.replaceState({}, document.title, newUrl);
+      }
+    });
+  </script>
+</body>
+</html>

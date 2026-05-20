@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - BAGD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a1a12;
+            --bg-gradient: linear-gradient(135deg, #0b1b13 0%, #0f251a 100%);
+            --fg: #ffffff;
+            --surface: rgba(22, 41, 31, 0.8);
+            --primary: #36d399;
+            --border: rgba(54, 211, 153, 0.15);
+            --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--fg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .success-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 48px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .checkmark {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: scale 0.5s ease;
+        }
+        
+        @keyframes scale {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-size: 2rem;
+        }
+        
+        .test-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #ffb347;
+            color: #000;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .tx-ref {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            margin-top: 24px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(54, 211, 153, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            margin-left: 12px;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .muted {
+            opacity: 0.7;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-card">
+        <div class="checkmark">✅</div>
+        
+        <!-- Test mode indicator -->
+        <div id="testModeIndicator" style="display: none;" class="test-badge">
+            🧪 LOCAL TEST MODE
+        </div>
+        
+        <h1>Payment Successful!</h1>
+        <p>Thank you for your order. We'll start processing it right away.</p>
+        
+        <div id="txRef" class="tx-ref"></div>
+        
+        <p class="muted">A confirmation has been saved to your browser's local storage.</p>
+        
+        <div>
+            <a href="index.php" class="btn">Continue Shopping</a>
+            <a href="orders.php" class="btn btn-secondary">View Orders</a>
+        </div>
+    </div>
+
+    <script>
+        // Get transaction reference from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const txRef = urlParams.get('tx_ref');
+        const testMode = urlParams.get('test_mode');
+        
+        if (txRef) {
+            document.getElementById('txRef').textContent = 'Transaction Ref: ' + txRef;
+        }
+        
+        if (testMode === 'true') {
+            document.getElementById('testModeIndicator').style.display = 'inline-block';
+        }
+    </script>
+</body>
+</html>

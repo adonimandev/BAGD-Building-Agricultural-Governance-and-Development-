@@ -1,0 +1,19 @@
+[04-Mar-2026 15:32:19 Europe/Berlin] publish_product.php called
+[04-Mar-2026 15:32:19 Europe/Berlin] Received data: name=Meseret Mesfin, crop=maize, variety=black, weight=232, price=423
+[04-Mar-2026 15:32:19 Europe/Berlin] Database connected
+[04-Mar-2026 15:32:19 Europe/Berlin] PHP Warning:  Undefined property: PDOStatement::$num_rows in C:\xampp\htdocs\Hackaton project\publish_product.php on line 74
+[04-Mar-2026 15:32:19 Europe/Berlin] Error in publish_product.php: Products table does not exist
+[04-Mar-2026 15:32:36 Europe/Berlin] publish_product.php called
+[04-Mar-2026 15:32:36 Europe/Berlin] Received data: name=Meseret Mesfin, crop=maize, variety=black, weight=232, price=423
+[04-Mar-2026 15:32:36 Europe/Berlin] Database connected
+[04-Mar-2026 15:32:36 Europe/Berlin] PHP Warning:  Undefined property: PDOStatement::$num_rows in C:\xampp\htdocs\Hackaton project\publish_product.php on line 74
+[04-Mar-2026 15:32:36 Europe/Berlin] Error in publish_product.php: Products table does not exist
+[04-Mar-2026 15:32:54 Europe/Berlin] publish_product.php called
+[04-Mar-2026 15:32:54 Europe/Berlin] Received data: name=Meseret Mesfin, crop=maize, variety=black, weight=232, price=423
+[04-Mar-2026 15:32:54 Europe/Berlin] Database connected
+[04-Mar-2026 15:32:54 Europe/Berlin] PHP Warning:  Undefined property: PDOStatement::$num_rows in C:\xampp\htdocs\Hackaton project\publish_product.php on line 74
+[04-Mar-2026 15:32:54 Europe/Berlin] Error in publish_product.php: Products table does not exist
+[04-Mar-2026 15:34:47 Europe/Berlin] publish_product.php called
+[04-Mar-2026 15:34:47 Europe/Berlin] Error in publish_product.php: Invalid request method
+[04-Mar-2026 16:17:31 Europe/Berlin] publish_product.php called
+[04-Mar-2026 16:17:31 Europe/Berlin] Error in publish_product.php: Invalid request method
